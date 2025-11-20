@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LincPlayer | Intelligent Audio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="glass-container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-wave-square"></i> LincPlayer
+            </div>
+            <div class="status-indicator">
+                <span class="status-dot"></span> Ready
+            </div>
+        </header>
+
+        <main>
+            <div class="visualizer-container">
+                <canvas id="visualizer"></canvas>
+                <div class="song-info-overlay">
+                    <h1 id="song-title">Select a Track</h1>
+                    <p id="artist">Intelligent Audio System</p>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <!-- File Input -->
+                <div class="file-upload">
+                    <label for="audio-file" class="custom-file-upload">
+                        <i class="fas fa-cloud-upload-alt"></i> Load Audio File
+                    </label>
+                    <input id="audio-file" type="file" accept="audio/*" />
+                </div>
+
+                <!-- Main Controls -->
+                <div class="playback-controls">
+                    <button id="play-pause-btn" class="control-btn main-btn" disabled>
+                        <i class="fas fa-play"></i>
+                    </button>
+                    <button id="stop-btn" class="control-btn" disabled>
+                        <i class="fas fa-stop"></i>
+                    </button>
+                </div>
+
+                <div class="sliders-container">
+                    <div class="slider-group">
+                        <label><i class="fas fa-volume-up"></i> Vol</label>
+                        <input id="volume-slider" type="range" min="0" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="slider-group">
+                        <label><i class="fas fa-church"></i> Reverb</label>
+                        <input id="reverb-slider" type="range" min="0" max="2" step="0.1" value="0">
+                    </div>
+                </div>
+
+                <div class="eq-container">
+                    <div class="slider-group vertical">
+                        <label>Bass</label>
+                        <input id="bass-slider" type="range" min="-10" max="10" step="1" value="0">
+                    </div>
+                    <div class="slider-group vertical">
+                        <label>Mid</label>
+                        <input id="mid-slider" type="range" min="-10" max="10" step="1" value="0">
+                    </div>
+                    <div class="slider-group vertical">
+                        <label>High</label>
+                        <input id="treble-slider" type="range" min="-10" max="10" step="1" value="0">
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/sandbox.js') }}"></script>
+</body>
+
+</html>
